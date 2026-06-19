@@ -1,8 +1,52 @@
+export interface GenerationDecisionSnapshot {
+  requestedDelay: AppSettings['generationDelay'];
+  effectiveDelay: AppSettings['generationDelay'];
+  queueDepthAtEnqueue: number;
+  previousImageAvailable: boolean;
+  autoRecoveryActive: boolean;
+  autoRecoverySeverity?: 'watch' | 'recover';
+  continuityRecoveryActive: boolean;
+  continuityRecoverySeverity?: 'watch' | 'recover';
+  continuityFallbackCount?: number;
+  continuitySuggestedDelay?: AppSettings['generationDelay'];
+}
+
+export interface GenerationTimelineSnapshot {
+  sourceKind: 'single' | 'aggregated' | 'manual';
+  sourceSegmentCount: number;
+  sourceCapturedAt?: number;
+  enqueuedAt: number;
+  generationStartedAt: number;
+  generatedAt: number;
+  preQueueMs?: number;
+  queueWaitMs: number;
+  generationMs: number;
+  totalLeadTimeMs?: number;
+}
+
 export interface Transcript {
   id: string;
   text: string;
   timestamp: number;
   isFinal: boolean;
+  source?: 'browser' | 'local' | 'manual' | 'replay';
+  origin?: 'aggregation-draft';
+  originTranscriptIds?: string[];
+  aggregatedIntoId?: string;
+  stage?: 'pending' | 'complete' | 'failed';
+  flushReason?: 'silence' | 'rolling' | 'hard-limit' | 'manual-stop';
+  processingMs?: number;
+  attempts?: number;
+  errorDetail?: string;
+  starred?: boolean;
+  starOrder?: number;
+  chapterTitle?: string;
+  generatedImageUrl?: string;
+  generatedPrompt?: string;
+  generatedMatchedTopic?: string;
+  generatedAt?: number;
+  generatedDecision?: GenerationDecisionSnapshot;
+  generatedTimeline?: GenerationTimelineSnapshot;
 }
 
 export interface SemanticAnalysis {
@@ -52,6 +96,11 @@ export interface AppSettings {
   sensitivity: 'low' | 'medium' | 'high';
   generationDelay: 'realtime' | 'balanced' | 'quality';
   imageDuration: number;
+  speechMode: 'browser' | 'local';
+  localSpeechSilenceMs: 600 | 900 | 1200;
+  localGenerationMergeMs: 900 | 1400 | 2200;
+  localAdaptiveMode: 'auto' | 'responsive' | 'balanced' | 'steady';
+  terminologyGlossary: string;
 }
 
 export const VISUAL_STYLES: { value: VisualStyle; label: string; emoji: string }[] = [

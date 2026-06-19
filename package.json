@@ -5,6 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "server": "node server/comfy-adapter.mjs",
+    "studio": "node server/studio.mjs",
+    "studio:env": "node server/studio.mjs --write-env-local",
+    "studio:patch": "node server/studio.mjs --write-env-patch",
+    "studio:fix": "node server/studio.mjs --apply-env-patch",
+    "asr:health": "python server/local_asr.py --health",
+    "doctor": "node server/doctor.mjs",
+    "doctor:env": "node server/doctor.mjs --write-env-local",
+    "doctor:patch": "node server/doctor.mjs --write-env-patch",
+    "doctor:apply-patch": "node server/doctor.mjs --apply-env-patch",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
